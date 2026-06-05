@@ -11,9 +11,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 import {
-  Plus, Trash2, Edit2, Play, Square, RotateCcw, Pause,
-  Container, Cpu, MemoryStick, Network, HardDrive, Server
+  Plus, Trash2, Edit2, Play, Square, RotateCcw,
+  Container, Cpu, MemoryStick, Network, Server, Link2, Unlink
 } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 const statusConfig = {
   running:    { color: "text-primary",                      bg: "bg-primary/10 border-primary/20",      dot: "bg-primary shadow-[0_0_6px_hsl(162,72%,50%)]", label: "Running" },
@@ -75,6 +76,11 @@ export default function DockerContainers() {
 
   const setStatusMutation = useMutation({
     mutationFn: ({ id, status }) => base44.entities.DockerContainer.update(id, { status }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["docker-containers"] }),
+  });
+
+  const connectServerMutation = useMutation({
+    mutationFn: ({ id, server_id }) => base44.entities.DockerContainer.update(id, { server_id }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["docker-containers"] }),
   });
 
@@ -221,6 +227,44 @@ export default function DockerContainers() {
                     className="gap-1 text-xs">
                     <RotateCcw className="w-3 h-3" />
                   </Button>
+
+                  {/* Connect to VPN Server */}
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button size="sm" variant="ghost"
+                        className={cn("gap-1 text-xs", c.server_id ? "text-primary hover:text-primary" : "")}>
+                        {c.server_id ? <Link2 className="w-3 h-3" /> : <Link2 className="w-3 h-3" />}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-52 p-2 bg-card border-border" align="end">
+                      <p className="text-xs font-semibold mb-2 text-muted-foreground uppercase tracking-wider">Connect to VPN Server</p>
+                      <div className="space-y-1">
+                        {servers.map(s => (
+                          <button key={s.id} onClick={() => connectServerMutation.mutate({ id: c.id, server_id: s.id })}
+                            className={cn(
+                              "w-full text-left text-xs px-2 py-1.5 rounded-md flex items-center gap-2 transition-colors",
+                              c.server_id === s.id
+                                ? "bg-primary/20 text-primary"
+                                : "hover:bg-secondary text-foreground"
+                            )}>
+                            <Server className="w-3 h-3 shrink-0" />
+                            <span className="truncate">{s.name}</span>
+                            {c.server_id === s.id && <span className="ml-auto text-[10px] text-primary">●</span>}
+                          </button>
+                        ))}
+                        {c.server_id && (
+                          <button onClick={() => connectServerMutation.mutate({ id: c.id, server_id: "" })}
+                            className="w-full text-left text-xs px-2 py-1.5 rounded-md flex items-center gap-2 hover:bg-destructive/10 text-destructive transition-colors mt-1 border-t border-border pt-2">
+                            <Unlink className="w-3 h-3" /> Disconnect
+                          </button>
+                        )}
+                        {servers.length === 0 && (
+                          <p className="text-xs text-muted-foreground px-2 py-1">No servers available</p>
+                        )}
+                      </div>
+                    </PopoverContent>
+                  </Popover>
+
                   <Button size="sm" variant="ghost" onClick={() => openEdit(c)} className="gap-1 text-xs">
                     <Edit2 className="w-3 h-3" />
                   </Button>
