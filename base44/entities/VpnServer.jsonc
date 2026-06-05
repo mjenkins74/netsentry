@@ -1,0 +1,68 @@
+{
+  "name": "VpnServer",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Server display name"
+    },
+    "host": {
+      "type": "string",
+      "description": "Server hostname or IP"
+    },
+    "port": {
+      "type": "number",
+      "default": 51820,
+      "description": "Listening port"
+    },
+    "protocol": {
+      "type": "string",
+      "enum": [
+        "WireGuard",
+        "OpenVPN",
+        "IKEv2"
+      ],
+      "default": "WireGuard"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "online",
+        "offline",
+        "maintenance"
+      ],
+      "default": "online"
+    },
+    "subnet": {
+      "type": "string",
+      "description": "VPN subnet CIDR e.g. 10.0.0.0/24"
+    },
+    "dns": {
+      "type": "string",
+      "description": "DNS servers comma separated"
+    },
+    "public_key": {
+      "type": "string",
+      "description": "Server public key"
+    },
+    "endpoint": {
+      "type": "string",
+      "description": "Public endpoint address"
+    },
+    "max_clients": {
+      "type": "number",
+      "default": 50
+    },
+    "location": {
+      "type": "string",
+      "description": "Server location"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "host"
+  ]
+}

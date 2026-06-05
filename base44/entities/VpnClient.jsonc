@@ -1,0 +1,85 @@
+{
+  "name": "VpnClient",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Client display name"
+    },
+    "server_id": {
+      "type": "string",
+      "description": "Associated server ID"
+    },
+    "assigned_ip": {
+      "type": "string",
+      "description": "Assigned IP address within VPN subnet"
+    },
+    "public_key": {
+      "type": "string",
+      "description": "Client public key"
+    },
+    "private_key": {
+      "type": "string",
+      "description": "Client private key (encrypted)"
+    },
+    "preshared_key": {
+      "type": "string",
+      "description": "Pre-shared key for extra security"
+    },
+    "allowed_ips": {
+      "type": "string",
+      "default": "0.0.0.0/0",
+      "description": "Allowed IPs for routing"
+    },
+    "dns": {
+      "type": "string",
+      "description": "DNS override for this client"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "disabled",
+        "expired"
+      ],
+      "default": "active"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date",
+      "description": "Expiration date"
+    },
+    "last_handshake": {
+      "type": "string",
+      "description": "Last handshake timestamp"
+    },
+    "data_received": {
+      "type": "number",
+      "default": 0,
+      "description": "Total data received in MB"
+    },
+    "data_sent": {
+      "type": "number",
+      "default": 0,
+      "description": "Total data sent in MB"
+    },
+    "device_type": {
+      "type": "string",
+      "enum": [
+        "desktop",
+        "mobile",
+        "router",
+        "server",
+        "other"
+      ],
+      "default": "desktop"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "server_id"
+  ]
+}
