@@ -1,0 +1,92 @@
+{
+  "name": "DockerContainer",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Container name"
+    },
+    "image": {
+      "type": "string",
+      "description": "Docker image name and tag"
+    },
+    "server_id": {
+      "type": "string",
+      "description": "Associated VPN server ID"
+    },
+    "container_id": {
+      "type": "string",
+      "description": "Docker container ID (short hash)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "running",
+        "stopped",
+        "paused",
+        "restarting",
+        "exited",
+        "created"
+      ],
+      "default": "created"
+    },
+    "ports": {
+      "type": "string",
+      "description": "Port mappings e.g. 51820:51820/udp"
+    },
+    "volumes": {
+      "type": "string",
+      "description": "Volume mounts"
+    },
+    "environment": {
+      "type": "string",
+      "description": "Environment variables (one per line KEY=VALUE)"
+    },
+    "network": {
+      "type": "string",
+      "default": "bridge",
+      "description": "Docker network name"
+    },
+    "cpu_usage": {
+      "type": "number",
+      "default": 0,
+      "description": "CPU usage percent"
+    },
+    "memory_usage": {
+      "type": "number",
+      "default": 0,
+      "description": "Memory usage in MB"
+    },
+    "memory_limit": {
+      "type": "number",
+      "default": 512,
+      "description": "Memory limit in MB"
+    },
+    "restart_policy": {
+      "type": "string",
+      "enum": [
+        "no",
+        "always",
+        "on-failure",
+        "unless-stopped"
+      ],
+      "default": "unless-stopped"
+    },
+    "cap_add": {
+      "type": "string",
+      "description": "Linux capabilities e.g. NET_ADMIN"
+    },
+    "privileged": {
+      "type": "boolean",
+      "default": false,
+      "description": "Run in privileged mode"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "image"
+  ]
+}

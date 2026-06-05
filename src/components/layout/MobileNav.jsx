@@ -1,12 +1,12 @@
 import { Link, useLocation } from "react-router-dom";
-import { Shield, Server, Users, LayoutDashboard, Settings, Activity } from "lucide-react";
+import { Shield, Server, Users, LayoutDashboard, Settings, Container } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { label: "Home", icon: LayoutDashboard, path: "/" },
   { label: "Servers", icon: Server, path: "/servers" },
+  { label: "Docker", icon: Container, path: "/docker" },
   { label: "Clients", icon: Users, path: "/clients" },
-  { label: "Activity", icon: Activity, path: "/activity" },
   { label: "Settings", icon: Settings, path: "/settings" },
 ];
 

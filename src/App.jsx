@@ -17,6 +17,7 @@ import Servers from '@/pages/Servers';
 import Clients from '@/pages/Clients';
 import ActivityLog from '@/pages/ActivityLog';
 import VpnSettings from '@/pages/VpnSettings';
+import DockerContainers from '@/pages/DockerContainers';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -51,6 +52,7 @@ const AuthenticatedApp = () => {
           <Route path="/clients" element={<Clients />} />
           <Route path="/activity" element={<ActivityLog />} />
           <Route path="/settings" element={<VpnSettings />} />
+          <Route path="/docker" element={<DockerContainers />} />
         </Route>
       </Route>
       <Route path="*" element={<PageNotFound />} />
